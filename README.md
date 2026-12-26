@@ -128,6 +128,26 @@ hugo server --renderToMemory
 
 Publish with `hugo` (or your `deploy.sh`) so feeds and canonical URLs use the real baseURL. Before pushing, check the built feed contains no `localhost:1313` and no `livereload`.
 
+## Optional private mascot slot
+
+The theme ships one optional slot at the bottom of the desktop rail (hidden on mobile). It renders nothing unless the **site** config enables it and the assets exist in the site's `assets/` directory; this public theme repo contains no mascot art, names or palettes.
+
+```toml
+[params.mascot]
+  enable = true
+  name = "My mascot"
+  label = "MASCOT"
+  [params.mascot.states]
+    daily = "mascot/foo-daily.png"
+    happy = "mascot/foo-happy.png"
+    shy = "mascot/foo-shy.png"
+    sleepy = "mascot/foo-sleepy.png"
+```
+
+- Assets are resolved with `resources.Get`, so put the display frames in the site repo under `assets/mascot/`. If the `daily` asset is missing, the slot is skipped entirely.
+- Behaviour: hover/focus → `happy`; click → `shy`; 23:00–06:00 local time or 45s idle → `sleepy`; otherwise `daily`. While `daily`, after 7s and then every 14–22s it takes a 5.2s pixel-step pacing walk across the rail bottom (`steps(16, end)`, ±20px). When the home typewriter motto finishes, a `a1c:typed` event triggers a brief `happy` cheer. Under `prefers-reduced-motion: reduce` the initial `daily` frame stays static (no walk, no reactions).
+- Keep private specs, letter grids and full-resolution originals outside `assets/` (for example in a private `private/` folder that Hugo never publishes). Note that any frame rendered on a public site is necessarily emitted to the built `public/` output / Pages repo.
+
 ## Not yet wired
 
 - Math (`$$…$$`) and Mermaid blocks render as plain text / code for now; the preview config enables Goldmark passthrough so a conditional KaTeX/Mermaid loader can be added later without touching content.

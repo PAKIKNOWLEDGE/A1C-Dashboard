@@ -1,0 +1,40 @@
+{{- /* Optional private mascot slot.
+       Renders nothing unless [params.mascot].enable is true and a "daily" asset resolves
+       through Hugo's asset pipeline. Assets and site-specific names live in the site repo,
+       never in this public theme.
+       Config example (in the private site repo):
+         [params.mascot]
+           enable = true
+           name = "..."
+           label = "MASCOT"
+           [params.mascot.states]
+             daily = "mascot/foo-daily.png"
+             happy = "mascot/foo-happy.png"
+             shy = "mascot/foo-shy.png"
+             sleepy = "mascot/foo-sleepy.png"
+    */ -}}
+{{- $m := site.Params.mascot | default dict -}}
+{{- if $m.enable -}}
+  {{- $states := $m.states | default dict -}}
+  {{- $resolved := dict -}}
+  {{- range $key := slice "daily" "happy" "shy" "sleepy" -}}
+    {{- with index $states $key -}}
+      {{- with resources.Get . -}}
+        {{- $resolved = merge $resolved (dict $key .RelPermalink) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with index $resolved "daily" -}}
+    {{- $name := $m.name | default "mascot" -}}
+    {{- $label := $m.label | default "" -}}
+<button class="mascot" type="button" data-mascot data-state="daily"
+    data-daily="{{ index $resolved "daily" }}"
+    {{- with index $resolved "happy" }} data-happy="{{ . }}"{{ end }}
+    {{- with index $resolved "shy" }} data-shy="{{ . }}"{{ end }}
+    {{- with index $resolved "sleepy" }} data-sleepy="{{ . }}"{{ end }}
+    aria-label="{{ $name }}，点击互动" title="{{ $name }}">
+  <img class="mascot-img" src="{{ index $resolved "daily" }}" alt="{{ $name }}" width="128" height="80" loading="lazy" decoding="async">
+  {{- with $label }}<span class="mascot-label micro" aria-hidden="true">{{ . }}</span>{{ end }}
+</button>
+  {{- end -}}
+{{- end -}}

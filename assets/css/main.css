@@ -240,6 +240,40 @@ button { font: inherit; }
 .rail-label { font-size: .9rem; font-weight: 500; line-height: 1.3; }
 .rail-en { font-family: var(--font-tech); font-size: .56rem; letter-spacing: .08em; color: var(--ink-tertiary); }
 
+/* ---------- Optional private mascot slot ---------- */
+.mascot {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: center;
+  gap: .35rem;
+  margin-top: auto;
+  padding: .4rem .25rem .1rem;
+  border: 0;
+  background: none;
+  color: var(--ink-tertiary);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.mascot:focus-visible { outline-offset: 4px; }
+.mascot-img {
+  display: block;
+  width: 128px;
+  max-width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  transition: transform .2s var(--ease);
+}
+.mascot:hover .mascot-img, .mascot:focus-visible .mascot-img { transform: translateY(-2px); }
+.mascot:active .mascot-img { transform: translateY(0); }
+.mascot.is-walking .mascot-img { animation: mascot-walk 2.6s steps(16, end) infinite alternate; }
+.mascot-label { font-size: .54rem; letter-spacing: .1em; color: var(--ink-tertiary); }
+@keyframes mascot-walk {
+  from { transform: translateX(-20px); }
+  to { transform: translateX(20px); }
+}
+
 /* ---------- Mobile top bar ---------- */
 .topbar { display: none; }
 

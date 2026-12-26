@@ -21,9 +21,108 @@
           setTimeout(step, 95);
         } else if (host) {
           host.classList.remove('is-typing');
+          document.dispatchEvent(new CustomEvent('a1c:typed'));
         }
       };
       setTimeout(step, 260);
+    }
+  }
+
+  /* Optional mascot slot: frame swaps only (no continuous motion).
+     Hover/focus → happy, click → shy, late night (23–6) or 45s idle → sleepy, otherwise daily.
+     Under prefers-reduced-motion the default daily frame stays static. */
+  const mascot = $('[data-mascot]');
+  if (mascot) {
+    const img = $('.mascot-img', mascot);
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const frames = {
+      daily: mascot.dataset.daily,
+      happy: mascot.dataset.happy,
+      shy: mascot.dataset.shy,
+      sleepy: mascot.dataset.sleepy,
+    };
+    let idleTimer = 0;
+    let resetTimer = 0;
+    let walkTimer = 0;
+    let walkStop = 0;
+    let firstWalk = true;
+    const show = (name) => {
+      const src = frames[name];
+      if (!src || !img) return;
+      img.src = src;
+      mascot.dataset.state = name;
+    };
+    const stopWalk = () => {
+      clearTimeout(walkStop);
+      mascot.classList.remove('is-walking');
+    };
+    const baseState = () => {
+      const hour = new Date().getHours();
+      return (hour >= 23 || hour < 6) && frames.sleepy ? 'sleepy' : 'daily';
+    };
+    if (!reduceMotion && img) {
+      const scheduleWalk = () => {
+        clearTimeout(walkTimer);
+        const delay = firstWalk ? 7000 : 14000 + Math.random() * 8000;
+        firstWalk = false;
+        walkTimer = setTimeout(() => {
+          if (mascot.dataset.state === 'daily' && !document.hidden) {
+            mascot.classList.add('is-walking');
+            clearTimeout(walkStop);
+            walkStop = setTimeout(() => mascot.classList.remove('is-walking'), 5200);
+          }
+          scheduleWalk();
+        }, delay);
+      };
+      const armIdle = () => {
+        clearTimeout(idleTimer);
+        if (frames.sleepy) {
+          idleTimer = setTimeout(() => {
+            stopWalk();
+            show('sleepy');
+          }, 45000);
+        }
+      };
+      const cheer = (ms) => {
+        clearTimeout(resetTimer);
+        stopWalk();
+        show(frames.happy ? 'happy' : baseState());
+        resetTimer = setTimeout(() => show(baseState()), ms);
+        armIdle();
+      };
+      const greet = () => cheer(1800);
+      mascot.addEventListener('mouseenter', greet);
+      mascot.addEventListener('focus', greet);
+      const settle = () => {
+        clearTimeout(resetTimer);
+        show(baseState());
+        armIdle();
+      };
+      mascot.addEventListener('mouseleave', settle);
+      mascot.addEventListener('blur', settle);
+      mascot.addEventListener('click', () => {
+        clearTimeout(resetTimer);
+        stopWalk();
+        show(frames.shy ? 'shy' : baseState());
+        resetTimer = setTimeout(() => show(baseState()), 1400);
+        armIdle();
+      });
+      document.addEventListener('a1c:typed', () => {
+        if (!document.hidden) cheer(1800);
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          clearTimeout(idleTimer);
+          clearTimeout(resetTimer);
+          stopWalk();
+          show(baseState());
+        } else {
+          armIdle();
+        }
+      });
+      show(baseState());
+      armIdle();
+      scheduleWalk();
     }
   }
 
