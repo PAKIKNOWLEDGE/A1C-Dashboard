@@ -1,0 +1,38 @@
+{{- /* Head: meta, title, Open Graph, RSS autodiscovery, single CSS bundle. Dark-only. */ -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#141414">
+{{- $title := .Title -}}
+<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ with $title }}{{ . }} · {{ end }}{{ .Site.Title }}{{ end }}</title>
+{{- $desc := .Description | default .Site.Params.description | default .Site.Title -}}
+{{- if and .IsPage (not .Description) -}}{{- $desc = .Summary | plainify | default $desc -}}{{- end -}}
+{{- $desc = $desc | plainify | strings.TrimSpace | truncate 180 "" -}}
+<meta name="description" content="{{ $desc }}">
+<link rel="canonical" href="{{ .Permalink }}">
+{{- with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ $.Site.Title }} RSS">
+{{- else }}
+<link rel="alternate" type="application/rss+xml" href="{{ "index.xml" | absURL }}" title="{{ .Site.Title }} RSS">
+{{- end }}
+<meta property="og:site_name" content="{{ .Site.Title }}">
+<meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:type" content="{{ if and .IsPage (eq .Section "posts") }}article{{ else }}website{{ end }}">
+{{- with .Params.featuredImage }}
+<meta property="og:image" content="{{ . | absURL }}">
+{{- else }}
+{{- with .Site.Params.avatar }}
+<meta property="og:image" content="{{ . | absURL }}">
+{{- end }}
+{{- end }}
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ "favicon.ico" | relURL }}">
+{{- $css := resources.Get "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- if .IsHome }}
+{{- with .OutputFormats.Get "json" }}
+<link rel="alternate" type="application/json" href="{{ .Permalink }}" title="站内搜索索引">
+{{- end }}
+{{- end }}

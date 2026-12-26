@@ -1,0 +1,19 @@
+{{- /* Mobile top bar (visible below 1024px): compact brand row + horizontal menu strip. */ -}}
+<header class="topbar">
+  <div class="topbar-row">
+    <a class="topbar-brand" href="{{ "/" | relURL }}">
+      <img class="brand-logo" src="{{ "favicon.ico" | relURL }}" alt="" width="30" height="30">
+      <span class="topbar-title">{{ site.Title }}</span>
+    </a>
+    {{- if not .IsHome }}<a class="topbar-rss micro" href="{{ "index.xml" | relURL }}">RSS ↗</a>{{ end }}
+  </div>
+  <nav class="topbar-nav" aria-label="主导航">
+    {{- $current := .RelPermalink -}}
+    {{- range $item := site.Menus.main -}}
+      {{- $url := $item.URL | relURL -}}
+      {{- $active := false -}}
+      {{- if eq $url "/" -}}{{- $active = $.IsHome -}}{{- else -}}{{- $active = hasPrefix $current $url -}}{{- end -}}
+      <a class="topbar-link{{ if $active }} is-active{{ end }}" href="{{ $url }}"{{ if $active }} aria-current="page"{{ end }}>{{ $item.Name }}</a>
+    {{- end -}}
+  </nav>
+</header>

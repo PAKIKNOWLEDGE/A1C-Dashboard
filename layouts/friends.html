@@ -1,0 +1,35 @@
+{{- define "main" -}}
+{{- $friends := hugo.Data.friends | default slice -}}
+<div class="page-head">
+  {{ partial "section-title.html" (dict
+      "latin" "Friends"
+      "zh" "友情链接"
+      "micro" (printf "// LINKS　%d FRIENDS" (len $friends))
+      "tag" "h1")
+  }}
+  {{- with .Content }}<div class="friends-intro">{{ . }}</div>{{ end }}
+</div>
+{{- if $friends }}
+<div class="friends-grid">
+  {{- range $friends }}
+  <a class="friend-card" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
+    {{- if .avatar }}
+    <img class="friend-avatar" src="{{ .avatar }}" alt="" width="56" height="56" loading="lazy" decoding="async">
+    {{- else }}
+    <span class="friend-avatar friend-avatar-fallback" aria-hidden="true">{{ substr .nickname 0 1 }}</span>
+    {{- end }}
+    <span class="friend-info">
+      <span class="friend-name">{{ .nickname }}</span>
+      {{- with .description }}<span class="friend-desc">{{ . }}</span>{{ end }}
+      <span class="friend-host">{{ (urls.Parse .url).Host }} <span aria-hidden="true">↗</span></span>
+    </span>
+  </a>
+  {{- end }}
+</div>
+{{- else }}
+<div class="empty-panel">
+  <p class="empty-title micro">// NO LINKS</p>
+  <p class="empty-desc">还没有添加友链，在 <code>data/friends.yml</code> 里补充。</p>
+</div>
+{{- end }}
+{{- end -}}

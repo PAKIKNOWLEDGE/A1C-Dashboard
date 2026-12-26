@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale | default "zh-CN" }}">
+<head>
+  {{- partial "head.html" . -}}
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="shell">
+    {{- partial "rail.html" . -}}
+    <div class="stage">
+      {{- partial "topbar.html" . -}}
+      <main id="main" class="main">
+        {{- block "main" . }}{{ end -}}
+      </main>
+      {{- partial "footer.html" . -}}
+    </div>
+  </div>
+  {{- $js := resources.Get "js/main.js" | minify | fingerprint }}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+</body>
+</html>

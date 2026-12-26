@@ -1,0 +1,37 @@
+{{- $site := .Site -}}
+{{- $limit := $site.Params.feed.limit | default 10 -}}
+{{- $full := $site.Params.feed.fullText | default false -}}
+{{- $pages := where $site.RegularPages "Section" "posts" -}}
+{{- if ne .Kind "home" -}}{{- $pages = .Pages -}}{{- end -}}
+{{- $pages = $pages.ByDate.Reverse | first $limit -}}
+{{- $channelTitle := $site.Title -}}
+{{- if not .IsHome -}}{{- $channelTitle = printf "%s · %s" .Title $site.Title -}}{{- end -}}
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ $channelTitle | transform.XMLEscape | safeHTML }}</title>
+    <link>{{ .Permalink | safeHTML }}</link>
+    <description>{{ $site.Params.description | default $site.Title | transform.XMLEscape | safeHTML }}</description>
+    <generator>{{ printf "Hugo %s &amp; A1C-Dashboard" hugo.Version | safeHTML }}</generator>
+    <language>{{ $site.Language.Locale | default "zh-CN" | safeHTML }}</language>
+    {{- with $site.Copyright }}<copyright>{{ . | transform.XMLEscape | safeHTML }}</copyright>{{ end }}
+    {{- with index $pages 0 }}<lastBuildDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>{{ end }}
+    {{- printf "    <atom:link href=\"%sindex.xml\" rel=\"self\" type=\"application/rss+xml\" />" .Permalink | safeHTML }}
+    {{- range $pages }}
+    <item>
+      <title>{{ .Title | transform.XMLEscape | safeHTML }}</title>
+      <link>{{ .Permalink | safeHTML }}</link>
+      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+      <guid>{{ .Permalink | safeHTML }}</guid>
+      {{- if $full }}
+      <description>{{ .Content | transform.XMLEscape | safeHTML }}</description>
+      {{- else }}
+      <description>{{ .Summary | plainify | transform.XMLEscape | safeHTML }}</description>
+      {{- end }}
+      {{- range .Params.tags }}
+      <category>{{ . | transform.XMLEscape | safeHTML }}</category>
+      {{- end }}
+    </item>
+    {{- end }}
+  </channel>
+</rss>

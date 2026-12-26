@@ -1,0 +1,24 @@
+{{- define "main" -}}
+<div class="page-head">
+  {{ partial "section-title.html" (dict
+      "latin" "Search"
+      "zh" "站内搜索"
+      "micro" "// LOCAL INDEX　·　NO TRACKING"
+      "tag" "h1")
+  }}
+</div>
+<div class="search-wrap" data-search data-index="{{ "index.json" | relURL }}">
+  <form class="search-form" role="search" onsubmit="return false">
+    <label class="sr-only" for="search-input">搜索文章</label>
+    <span class="search-prefix" aria-hidden="true">&gt;</span>
+    <input id="search-input" class="search-input" type="search" placeholder="搜索标题、标签、摘要或正文…" autocomplete="off" spellcheck="false">
+  </form>
+  <p class="search-hint">// 输入关键词开始检索　·　按 <kbd>/</kbd> 聚焦　·　<kbd>Esc</kbd> 清空</p>
+  <p class="search-status" data-search-status aria-live="polite"></p>
+  <div class="search-results" data-search-results></div>
+  <div class="search-empty" data-search-empty hidden>
+    <p class="search-empty-title">// NO MATCH</p>
+    <p class="search-empty-desc">没有找到匹配的文章。换个关键词试试，或者去 <a href="{{ "tags/" | relURL }}">标签索引</a> 浏览全部内容。</p>
+  </div>
+</div>
+{{- end -}}

@@ -1,0 +1,28 @@
+{{- define "main" -}}
+{{- $terms := .Data.Terms -}}
+<div class="page-head">
+  {{ partial "section-title.html" (dict
+      "latin" "Tag Index"
+      "zh" "标签索引"
+      "micro" (printf "// TAXONOMY　%d TAGS" (len $terms))
+      "tag" "h1")
+  }}
+  {{- with .Content }}<div class="page-lead">{{ .Content }}</div>{{ end }}
+</div>
+{{- if $terms }}
+<div class="term-grid">
+  {{- range $terms.ByCount }}
+  <a class="term-row" href="{{ .Page.RelPermalink }}">
+    <span class="term-hash" aria-hidden="true">#</span>
+    <span class="term-name">{{ .Page.Title }}</span>
+    <span class="term-count font-tech">{{ .Count }} {{ if eq .Count 1 }}POST{{ else }}POSTS{{ end }}</span>
+  </a>
+  {{- end }}
+</div>
+{{- else }}
+<div class="empty-panel">
+  <p class="empty-title micro">// NO TAGS</p>
+  <p class="empty-desc">还没有标签。</p>
+</div>
+{{- end }}
+{{- end -}}

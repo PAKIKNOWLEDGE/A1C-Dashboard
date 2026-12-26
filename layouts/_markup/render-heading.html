@@ -1,0 +1,2 @@
+{{- /* Heading render hook: adds anchor link, keeps real heading semantics. */ -}}
+<h{{ .Level }} id="{{ .Anchor }}">{{ .Text }}<a class="heading-anchor" href="#{{ .Anchor }}" aria-label="链接到此标题" aria-hidden="true">#</a></h{{ .Level }}>

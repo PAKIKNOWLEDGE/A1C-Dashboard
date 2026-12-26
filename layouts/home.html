@@ -1,0 +1,77 @@
+{{- define "main" -}}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $postCount := len $posts -}}
+{{- $tagCount := 0 -}}{{- with site.Taxonomies.tags -}}{{- $tagCount = len . -}}{{- end -}}
+{{- $motto := site.Params.motto | default site.Params.description -}}
+
+<section class="hero">
+  <div class="hero-decor" aria-hidden="true">
+    <span class="ghost-text">//A1C</span>
+  </div>
+  <div class="hero-inner">
+    <p class="micro hero-micro">// PERSONAL BLOG　·　EST. 2020.08.11　·　{{ site.Language.Locale | default "zh-CN" }}</p>
+    <div class="hero-id">
+      {{- with site.Params.avatar }}
+      <img class="avatar" src="{{ . | relURL }}" alt="{{ site.Params.author | default site.Title }}" width="76" height="76">
+      {{- end }}
+      <div class="hero-name-wrap">
+        <h1 class="hero-name"><span class="br" aria-hidden="true">[</span> {{ site.Title }} <span class="br" aria-hidden="true">]</span></h1>
+        <p class="hero-handle"><span class="handle-at">@{{ site.Params.handle | default "PAKIKNOWLEDGE" }}</span><span class="sep" aria-hidden="true">/</span><span>{{ site.Params.author | default "帕琪77" }}</span></p>
+      </div>
+    </div>
+    <p class="hero-motto"><span class="type-text" data-typewriter data-text="{{ $motto }}">{{ $motto }}</span><span class="type-cursor" aria-hidden="true"></span></p>
+    {{- with site.Params.bio }}<p class="hero-bio">{{ . }}</p>{{ end }}
+    {{- partial "social.html" . -}}
+    <div class="hero-actions">
+      <a class="btn btn-action" href="{{ "posts/" | relURL }}">浏览全部文章 <span class="btn-arrow" aria-hidden="true">↘</span></a>
+      {{- with site.GetPage "/about" }}<a class="btn btn-quiet" href="{{ .RelPermalink }}">关于我</a>{{ end }}
+    </div>
+    <dl class="stats">
+      <div><dt class="micro">POSTS</dt><dd class="font-tech">{{ $postCount }}</dd></div>
+      <div><dt class="micro">TAGS</dt><dd class="font-tech">{{ $tagCount }}</dd></div>
+      <div><dt class="micro">SINCE</dt><dd class="font-tech">{{ site.Params.since | default 2020 }}</dd></div>
+    </dl>
+  </div>
+</section>
+
+<div class="home-flow">
+{{- if $posts }}
+{{- $featured := index $posts 0 }}
+<section class="block" aria-labelledby="latest-heading">
+  {{ partial "section-title.html" (dict
+      "latin" "Latest Transmissions"
+      "zh" "最新文章"
+      "micro" (printf "// LAST UPDATE　%s　·　%d POSTS IN ARCHIVE" ($featured.Date.Format "2006.01.02") $postCount)
+      "tag" "h2")
+  }}
+  <div class="card-list">
+    {{- range $i, $p := first 10 $posts }}
+      {{- partial "post-card.html" (dict "page" $p "index" (add $i 1)) }}
+    {{- end }}
+  </div>
+  <div class="list-foot">
+    <a class="btn btn-quiet" href="{{ "posts/" | relURL }}">进入文章归档　<span class="btn-arrow" aria-hidden="true">→</span></a>
+  </div>
+</section>
+{{- end }}
+
+{{- with site.Taxonomies.tags }}
+<section class="block">
+  {{ partial "section-title.html" (dict
+      "latin" "Index by Signal"
+      "zh" "标签索引"
+      "micro" (printf "// TOPICS　%d TAGS" (len .))
+      "more" "全部标签"
+      "moreUrl" "tags/")
+  }}
+  <div class="tag-cloud">
+    {{- range first 14 .ByCount }}
+    <a class="tag-chip" href="{{ .Page.RelPermalink }}">
+      <span class="hash" aria-hidden="true">#</span>{{ .Page.Title }}<span class="count font-tech">{{ .Count }}</span>
+    </a>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+</div>
+{{- end -}}

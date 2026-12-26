@@ -1,0 +1,12 @@
+{{- define "main" -}}
+<section class="error-page">
+  <div class="error-decor" aria-hidden="true"><span class="ghost-text">//404</span></div>
+  <p class="micro">// ERROR　ROUTE NOT FOUND</p>
+  <h1 class="error-title"><span class="br" aria-hidden="true">[</span> 404 <span class="br" aria-hidden="true">]</span> 页面不存在</h1>
+  <p class="error-desc">这个地址没有对应的内容，可能是文章被移动了，或者链接写错了。</p>
+  <div class="hero-actions">
+    <a class="btn btn-action" href="{{ "/" | relURL }}">返回首页 <span class="btn-arrow" aria-hidden="true">↘</span></a>
+    <a class="btn" href="{{ "search/" | relURL }}">站内搜索</a>
+  </div>
+</section>
+{{- end -}}

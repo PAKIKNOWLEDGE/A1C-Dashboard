@@ -1,0 +1,39 @@
+{{- define "main" -}}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+<div class="page-head">
+  {{ partial "section-title.html" (dict
+      "latin" "Archive"
+      "zh" "文章归档"
+      "micro" (printf "// ARCHIVE　%d POSTS　·　%d" (len $posts) now.Year)
+      "tag" "h1")
+  }}
+  {{- with .Content }}<div class="page-lead">{{ . }}</div>{{ end }}
+</div>
+{{- if $posts }}
+<div class="archive">
+  {{- range $posts.GroupByDate "2006" }}
+  <section class="archive-year">
+    <header class="archive-year-head">
+      <h2 class="archive-year-num">{{ .Key }}</h2>
+      <span class="micro">{{ len .Pages }} {{ if eq (len .Pages) 1 }}POST{{ else }}POSTS{{ end }}</span>
+    </header>
+    <div class="archive-rows">
+      {{- range .Pages.ByDate.Reverse }}
+      <a class="archive-link" href="{{ .RelPermalink }}">
+        <time class="archive-date font-tech" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01.02" }}</time>
+        <span class="archive-title">{{ .Title }}</span>
+        <span class="archive-tags">{{ with .Params.tags }}{{ delimit . " / " }}{{ end }}</span>
+        <span class="archive-arrow" aria-hidden="true">→</span>
+      </a>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+</div>
+{{- else }}
+<div class="empty-panel">
+  <p class="empty-title micro">// EMPTY ARCHIVE</p>
+  <p class="empty-desc">还没有文章。</p>
+</div>
+{{- end }}
+{{- end -}}

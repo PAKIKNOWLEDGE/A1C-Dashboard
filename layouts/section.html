@@ -1,0 +1,26 @@
+{{- define "main" -}}
+{{- $paginator := .Paginate .Pages -}}
+<div class="page-head">
+  {{ partial "section-title.html" (dict
+      "latin" "All Transmissions"
+      "zh" (cond (eq .Section "posts") "全部文章" (.Title | default "全部文章"))
+      "micro" (printf "// SECTION　%s　·　%d ENTRIES" (.Section | upper) (len .Pages))
+      "tag" "h1")
+  }}
+  {{- with .Content }}<div class="page-lead">{{ . }}</div>{{ end }}
+</div>
+{{- if $paginator.Pages }}
+<div class="post-list">
+  {{- $offset := mul (sub $paginator.PageNumber 1) $paginator.PagerSize }}
+  {{- range $i, $p := $paginator.Pages }}
+    {{- partial "post-row.html" (dict "page" $p "index" (add $offset (add $i 1))) }}
+  {{- end }}
+</div>
+{{- partial "pagination.html" $paginator }}
+{{- else }}
+<div class="empty-panel">
+  <p class="empty-title micro">// NO POSTS</p>
+  <p class="empty-desc">这里还没有文章。</p>
+</div>
+{{- end }}
+{{- end -}}

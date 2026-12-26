@@ -1,0 +1,28 @@
+# A1C-Dashboard defaults. Site config overrides these.
+
+[taxonomies]
+  tag = "tags"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+  section = ["HTML", "RSS"]
+  term = ["HTML", "RSS"]
+  page = ["HTML"]
+
+[markup.highlight]
+  codeFences = true
+  guessSyntax = true
+  noClasses = false
+  lineNos = false
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[params]
+  since = 2020
+  license = "CC BY-NC 4.0"
+  [params.feed]
+    limit = 10
+    fullText = false
+  [params.search]
+    enable = true

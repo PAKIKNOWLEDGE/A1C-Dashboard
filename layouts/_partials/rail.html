@@ -1,0 +1,23 @@
+{{- /* Desktop navigation rail: brand, indexed menu. Socials/stats live in the home hero; copyright lives in the footer. */ -}}
+<aside class="rail" aria-label="侧边导航">
+  <a class="brand" href="{{ "/" | relURL }}" aria-label="{{ site.Title }} 首页">
+    <img class="brand-logo" src="{{ "favicon.ico" | relURL }}" alt="" width="37" height="37">
+    <span class="brand-text">
+      <strong class="brand-name">{{ site.Title }}</strong>
+    </span>
+  </a>
+
+  <nav class="rail-nav" aria-label="主导航">
+    {{- $current := .RelPermalink -}}
+    {{- range $i, $item := site.Menus.main -}}
+      {{- $url := $item.URL | relURL -}}
+      {{- $active := false -}}
+      {{- if eq $url "/" -}}{{- $active = $.IsHome -}}{{- else -}}{{- $active = hasPrefix $current $url -}}{{- end -}}
+      <a class="rail-link{{ if $active }} is-active{{ end }}" href="{{ $url }}"{{ if $active }} aria-current="page"{{ end }}>
+        <span class="rail-num" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
+        <span class="rail-label">{{ $item.Name }}</span>
+        <span class="rail-en" aria-hidden="true">{{ $item.Identifier | default "" | upper }}</span>
+      </a>
+    {{- end -}}
+  </nav>
+</aside>

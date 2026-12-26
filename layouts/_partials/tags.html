@@ -1,0 +1,10 @@
+{{- /* Tag chips for a page. Links resolve to tag term pages. */ -}}
+{{- with .Params.tags }}
+<ul class="tag-list" aria-label="标签">
+  {{- range . -}}
+    {{- $t := . -}}
+    {{- $term := site.GetPage (printf "/tags/%s" $t) -}}
+    <li><a class="tag" href="{{ with $term }}{{ .RelPermalink }}{{ else }}{{ printf "tags/%s/" ($t | urlize) | relURL }}{{ end }}">#{{ $t }}</a></li>
+  {{- end }}
+</ul>
+{{- end }}

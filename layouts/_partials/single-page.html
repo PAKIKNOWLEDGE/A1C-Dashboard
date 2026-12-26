@@ -1,0 +1,19 @@
+{{- /* Generic content page (about, notes, etc.). */ -}}
+{{- $hasTitle := .Title -}}
+<div class="page-single">
+  {{- if or $hasTitle .Params.featuredImage }}
+  <header class="page-head">
+    {{- with .Params.featuredImage }}
+    <figure class="page-cover"><img src="{{ . | relURL }}" alt="{{ $hasTitle }}" loading="eager" decoding="async"></figure>
+    {{- end }}
+    {{- if $hasTitle }}
+    <p class="micro">// PAGE　{{ .Section | default "PAGE" | upper }}</p>
+    <h1 class="page-title"><span class="br" aria-hidden="true">[</span> {{ .Title }} <span class="br" aria-hidden="true">]</span></h1>
+    {{- with .Description }}<p class="page-lead">{{ . }}</p>{{ end }}
+    {{- end }}
+  </header>
+  {{- end }}
+  <div class="prose">
+    {{ .Content }}
+  </div>
+</div>

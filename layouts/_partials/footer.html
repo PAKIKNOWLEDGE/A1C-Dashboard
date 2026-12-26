@@ -1,0 +1,13 @@
+{{- /* Footer: technical colophon line + real metadata. */ -}}
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-main">
+      <span class="micro">// EOF　{{ site.Title }}</span>
+      <span class="footer-copy">© {{ site.Params.since | default 2020 }}–{{ now.Year }} {{ site.Params.author | default site.Title }}</span>
+    </div>
+    <div class="footer-meta micro">
+      {{- with site.Params.license }}<span>{{ . }}</span>{{- end }}
+      <span>HUGO {{ hugo.Version }}</span>
+    </div>
+  </div>
+</footer>

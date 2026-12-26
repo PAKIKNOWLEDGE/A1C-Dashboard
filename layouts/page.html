@@ -1,0 +1,7 @@
+{{- define "main" -}}
+{{- if and .IsPage (eq .Section "posts") -}}
+  {{- partial "single-post.html" . -}}
+{{- else -}}
+  {{- partial "single-page.html" . -}}
+{{- end -}}
+{{- end -}}

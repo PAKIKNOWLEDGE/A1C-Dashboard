@@ -1,0 +1,20 @@
+{{- /* One post row. Params: page, index (int, optional) */ -}}
+{{- $p := .page -}}
+{{- $idx := .index -}}
+{{- $hasThumb := $p.Params.featuredImage -}}
+<article class="post-row{{ if not $hasThumb }} no-thumb{{ end }}">
+  {{- if $idx }}<span class="post-index font-tech" aria-hidden="true">{{ printf "%02d" $idx }}</span>{{ end }}
+  <div class="post-main">
+    <div class="post-meta">
+      <time class="post-date font-tech" datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2006.01.02" }}</time>
+      {{- partial "tags.html" $p -}}
+    </div>
+    <h3 class="post-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+    {{- with $p.Description }}<p class="post-desc">{{ . }}</p>{{ end }}
+  </div>
+  {{- with $hasThumb }}
+  <a class="post-thumb" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">
+    <img src="{{ . | relURL }}" alt="" loading="lazy" decoding="async">
+  </a>
+  {{- end }}
+</article>

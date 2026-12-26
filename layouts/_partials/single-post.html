@@ -1,0 +1,75 @@
+{{- /* Single post article. */ -}}
+{{- $p := . -}}
+{{- $toc := .TableOfContents -}}
+{{- $hasToc := strings.Contains $toc "<li>" -}}
+<div class="single-grid{{ if $hasToc }} has-toc{{ end }}">
+  <article class="article">
+    <header class="article-head">
+      <p class="breadcrumb micro">
+        <a href="{{ "posts/" | relURL }}">// 文章</a><span class="sep" aria-hidden="true">/</span><span>{{ .Date.Format "2006" }}</span>
+      </p>
+      <div class="article-meta">
+        <time class="font-tech" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+        {{- with .Params.tags }}<span class="meta-sep" aria-hidden="true">/</span>{{ partial "tags.html" $p }}{{ end }}
+      </div>
+      <h1 class="article-title">{{ .Title }}</h1>
+      {{- with .Params.author }}
+      <div class="article-byline">
+        {{- with site.Params.avatar }}<img class="byline-avatar" src="{{ . | relURL }}" alt="" width="36" height="36" loading="lazy" decoding="async">{{ end }}
+        <span class="byline-label micro">AUTHOR</span>
+        <span class="byline-name">{{ . }}</span>
+      </div>
+      {{- end }}
+      {{- with .Params.subtitle }}<p class="article-subtitle">{{ . }}</p>{{ end }}
+      {{- with .Description }}<p class="article-lead">{{ . }}</p>{{ end }}
+    </header>
+
+    {{- with .Params.featuredImage }}
+    <figure class="article-cover">
+      <img src="{{ . | relURL }}" alt="{{ $p.Title }}" loading="eager" decoding="async">
+    </figure>
+    {{- end }}
+
+    {{- if $hasToc }}
+    <details class="toc-mobile">
+      <summary class="micro">// 目录　ON THIS PAGE</summary>
+      <nav class="toc" aria-label="文章目录">{{ $toc }}</nav>
+    </details>
+    {{- end }}
+
+    <div class="prose">
+      {{ .Content }}
+    </div>
+
+    <footer class="article-foot">
+      <p class="article-end micro">// END OF TRANSMISSION　—　{{ .Date.Format "2006.01.02" }}</p>
+      {{- $prev := .PrevInSection -}}
+      {{- $next := .NextInSection -}}
+      {{- if or $prev $next }}
+      <nav class="post-nav" aria-label="相邻文章">
+        {{- with $prev }}
+        <a class="post-nav-item" href="{{ .RelPermalink }}">
+          <span class="micro">← 上一篇　PREV</span>
+          <span class="post-nav-title">{{ .Title }}</span>
+        </a>
+        {{- end }}
+        {{- with $next }}
+        <a class="post-nav-item post-nav-next" href="{{ .RelPermalink }}">
+          <span class="micro">下一篇　NEXT →</span>
+          <span class="post-nav-title">{{ .Title }}</span>
+        </a>
+        {{- end }}
+      </nav>
+      {{- end }}
+    </footer>
+  </article>
+
+  {{- if $hasToc }}
+  <aside class="toc-aside" aria-label="文章目录">
+    <div class="toc-sticky">
+      <p class="micro toc-label">// 目录　ON THIS PAGE</p>
+      <nav class="toc">{{ $toc }}</nav>
+    </div>
+  </aside>
+  {{- end }}
+</div>

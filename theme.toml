@@ -1,0 +1,10 @@
+name = "A1C-Dashboard"
+license = "MIT"
+licenselink = "https://github.com/PAKIKNOWLEDGE/A1C-Dashboard/blob/main/LICENSE"
+description = "Dark-only industrial editorial Hugo theme inspired by Endfield UI: ink and signal on smoked black, technical document structure, restrained yellow signal."
+min_version = "0.146.0"
+features = ["dark-only", "rss", "local-search", "tags", "archive", "friends"]
+
+[author]
+  name = "PAKIKNOWLEDGE"
+  homepage = "https://github.com/PAKIKNOWLEDGE"

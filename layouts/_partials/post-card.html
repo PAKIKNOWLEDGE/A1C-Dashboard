@@ -1,0 +1,29 @@
+{{- /* Home post card: cover on top, body below. Params: page, index. */ -}}
+{{- $p := .page -}}
+{{- $idx := .index -}}
+<article class="post-card">
+  {{- with $p.Params.featuredImage }}
+  <a class="post-card-cover" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">
+    <img src="{{ . | relURL }}" alt="" loading="lazy" decoding="async">
+  </a>
+  {{- end }}
+  <div class="post-card-body">
+    <div class="post-meta">
+      <span class="micro post-card-no">// NO.{{ printf "%02d" $idx }}</span>
+      <time class="date font-tech" datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2006.01.02" }}</time>
+    </div>
+    <h3 class="post-card-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+    {{- with $p.Params.author }}
+    <div class="post-byline">
+      {{- with site.Params.avatar }}<img class="byline-avatar" src="{{ . | relURL }}" alt="" width="30" height="30" loading="lazy" decoding="async">{{ end }}
+      <span class="byline-label micro">AUTHOR</span>
+      <span class="byline-name">{{ . }}</span>
+    </div>
+    {{- end }}
+    {{- with $p.Description }}<p class="post-card-desc">{{ . }}</p>{{ end }}
+    <div class="post-card-foot">
+      <a class="post-card-more" href="{{ $p.RelPermalink }}">阅读全文 <span aria-hidden="true">→</span></a>
+      {{- partial "tags.html" $p -}}
+    </div>
+  </div>
+</article>

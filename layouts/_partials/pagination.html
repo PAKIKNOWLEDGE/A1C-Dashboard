@@ -1,0 +1,16 @@
+{{- /* Capsule pagination with round buttons and tabular counter. Context: Pager */ -}}
+{{- if gt .TotalPages 1 -}}
+<nav class="pagination" aria-label="分页导航">
+  {{- if .HasPrev -}}
+    <a class="pager-btn" href="{{ .Prev.URL }}" aria-label="上一页">‹</a>
+  {{- else -}}
+    <span class="pager-btn is-disabled" aria-hidden="true">‹</span>
+  {{- end -}}
+  <span class="pager-count font-tech">{{ printf "%02d" .PageNumber }} <span class="sep">/</span> {{ printf "%02d" .TotalPages }}</span>
+  {{- if .HasNext -}}
+    <a class="pager-btn" href="{{ .Next.URL }}" aria-label="下一页">›</a>
+  {{- else -}}
+    <span class="pager-btn is-disabled" aria-hidden="true">›</span>
+  {{- end -}}
+</nav>
+{{- end -}}

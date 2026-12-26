@@ -1,0 +1,18 @@
+{{- /* Endfield standard section title: micro line, gray slider with arrow + latin, Chinese heading + optional more link.
+       Params: latin, zh, micro (optional), more (optional), moreUrl (optional), tag (optional, default h2) */ -}}
+{{- $tag := .tag | default "h2" -}}
+<header class="section-head">
+  {{- with .micro }}<p class="micro section-micro">{{ . }}</p>{{ end }}
+  <div class="section-row">
+    <span class="st-slider" aria-hidden="true">↘</span>
+    <p class="section-latin">{{ .latin }}</p>
+  </div>
+  <div class="section-title-line">
+    {{- if eq $tag "h1" -}}
+    <h1 class="section-zh">{{ .zh }}</h1>
+    {{- else -}}
+    <h2 class="section-zh">{{ .zh }}</h2>
+    {{- end -}}
+    {{- with .more }}<a class="section-more" href="{{ $.moreUrl | relURL }}">{{ . }} <span aria-hidden="true">→</span></a>{{ end }}
+  </div>
+</header>
