@@ -333,4 +333,33 @@
       status.textContent = '// INDEX UNAVAILABLE　搜索索引加载失败';
     });
   }
+
+  /* Mermaid diagrams: render locally when the bundled runtime is loaded. */
+  const mermaidNodes = $$('.prose pre.mermaid');
+  if (mermaidNodes.length && typeof window.mermaid !== 'undefined') {
+    window.mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      fontFamily: '"Outfit", "Segoe UI", system-ui, sans-serif',
+      flowchart: { useMaxWidth: false },
+      sequence: { useMaxWidth: false },
+      gantt: { useMaxWidth: false },
+      themeVariables: {
+        darkMode: true,
+        background: '#141414',
+        primaryColor: '#1f1f1f',
+        primaryTextColor: '#fafafa',
+        primaryBorderColor: '#626262',
+        lineColor: '#8a8a8a',
+        secondaryColor: '#282828',
+        tertiaryColor: '#000000',
+        clusterBkg: '#1a1a1a',
+        clusterBorder: '#383838',
+        edgeLabelBackground: '#141414',
+        fontSize: '14px',
+      },
+    });
+    window.mermaid.run({ querySelector: '.prose pre.mermaid' }).catch(() => {});
+  }
 })();

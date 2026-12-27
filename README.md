@@ -33,6 +33,7 @@ More: [tags index](previews/tags-desktop.png), [archive](previews/archive-deskto
 - **Friends** — driven by `data/friends.yml`; circular avatars, two-line description clamp, hover accent bar, and a fallback initial when an avatar is missing.
 - **Search** — local search backed by Hugo's `/index.json`; multi-term AND matching over title, tags, description, and body with `<mark>` highlighting. `/` focuses the input and `Esc` clears it.
 - **RSS** — home, section, and term feeds with configurable item count and summary/full-text mode.
+- **Mermaid** — fenced `mermaid` code blocks render as diagrams using a bundled Mermaid 11 runtime, loaded only on pages that contain diagrams.
 - **Dark-only** — one deliberate palette for comfortable reading at night.
 - **Responsive** — the desktop rail becomes a sticky top bar with a horizontally scrollable menu on mobile.
 - **Accessibility** — skip link, focus-visible styles, semantic landmarks, `aria-current` on active navigation, reduced-motion support, and decorative layers hidden from assistive technology.
@@ -233,9 +234,10 @@ layouts/
   404.html  rss.xml  home.json  robots.txt
   _partials/   head, rail, topbar, footer, section-title, post-row,
                post-card, social, tags, pagination, single-post, single-page
-  _markup/     render-heading, render-image, render-link
+  _markup/     render-heading, render-image, render-link, render-codeblock-mermaid
 assets/
   css/main.css  js/main.js
+  vendor/      mermaid.min.js  mermaid.LICENSE
 static/
   fonts/archivo-wdth.woff2  fonts/outfit-wght.woff2  fonts/space-grotesk-wght.woff2
   icons/  github, sinaweibo, steam, bilibili, mail, rss (CSS masks)
@@ -245,10 +247,12 @@ previews/
 
 ## Notes
 
-- Goldmark's `unsafe` rendering is enabled by the theme so your HTML in Markdown is preserved. Math and Mermaid blocks render as plain text or code by default; the theme enables passthrough extensions so a renderer can be added later.
+- Goldmark's `unsafe` rendering is enabled by the theme so your HTML in Markdown is preserved. Mermaid diagrams use the bundled runtime; math blocks render as plain text until a math renderer is added.
 - For local preview, use `hugo server --renderToMemory`. Hugo 0.170+ writes `hugo server` output to disk by default and rewrites the base URL to `localhost:1313`; keeping previews in memory avoids overwriting your production `public/` directory.
 - Build the published site with `hugo` (or your deploy script) so RSS feeds and canonical URLs use your real `baseURL`.
 
 ## License
 
 Licensed under the [MIT + No Capture License (MITNC-1.1)](LICENSE), a source-available license. Commercial use, modification, and redistribution are free for parties that are not excluded under the license; see the [MITNC-1.1 specification](https://github.com/the-shop/mitnc) for the full terms.
+
+Bundled Mermaid is licensed under [MIT](assets/vendor/mermaid.LICENSE).

@@ -15,6 +15,10 @@
       {{- partial "footer.html" . -}}
     </div>
   </div>
+  {{- if .Store.Get "hasMermaid" }}
+  {{- $mermaid := resources.Get "vendor/mermaid.min.js" | fingerprint }}
+  <script src="{{ $mermaid.RelPermalink }}" integrity="{{ $mermaid.Data.Integrity }}" defer></script>
+  {{- end }}
   {{- $js := resources.Get "js/main.js" | minify | fingerprint }}
   <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
 </body>

@@ -1305,6 +1305,24 @@ button { font: inherit; }
   scrollbar-color: var(--line-strong) transparent;
 }
 .prose pre code { padding: 0; background: none; color: inherit; font: inherit; white-space: pre; overflow-wrap: normal; }
+.prose pre.mermaid {
+  margin: 1.75rem 0;
+  padding: 1.1rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
+  background: var(--surface-sunken);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: normal;
+  text-align: center;
+  white-space: pre;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+.prose pre.mermaid[data-processed="true"] { white-space: normal; }
+.prose pre.mermaid svg { display: block; max-width: none; height: auto; margin: 0 auto; }
 .prose .highlight .copy-btn {
   position: absolute;
   top: .45rem;
