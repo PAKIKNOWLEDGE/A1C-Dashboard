@@ -135,7 +135,7 @@
     wrap.appendChild(table);
   });
 
-  /* Copy buttons on code blocks */
+  /* Copy buttons and long-code collapse on code blocks */
   $$('.prose .highlight').forEach((block) => {
     const code = $('pre code', block);
     if (!code) return;
@@ -158,6 +158,39 @@
       }, 1400);
     });
     block.appendChild(btn);
+
+    const lines = code.innerText.replace(/\n$/, '').split('\n').length;
+    if (lines > 50) {
+      const pre = $('pre', block);
+      const expand = document.createElement('button');
+      expand.type = 'button';
+      expand.className = 'code-expand';
+      expand.setAttribute('aria-expanded', 'false');
+      const setLabel = (open) => {
+        expand.textContent = open ? '收起代码' : `展开全部 ${lines} 行`;
+        expand.setAttribute('aria-expanded', String(open));
+      };
+      const applyHeight = () => {
+        if (!block.classList.contains('is-collapsed')) {
+          pre.style.maxHeight = '';
+          return;
+        }
+        const codeStyle = getComputedStyle(code);
+        const preStyle = getComputedStyle(pre);
+        const lineHeight = parseFloat(codeStyle.lineHeight) || parseFloat(codeStyle.fontSize) * 1.7;
+        const padding = parseFloat(preStyle.paddingTop) + parseFloat(preStyle.paddingBottom);
+        pre.style.maxHeight = `${Math.ceil(lineHeight * 50 + padding)}px`;
+      };
+      setLabel(false);
+      block.classList.add('is-collapsed');
+      applyHeight();
+      expand.addEventListener('click', () => {
+        const collapsed = block.classList.toggle('is-collapsed');
+        setLabel(!collapsed);
+        applyHeight();
+      });
+      block.appendChild(expand);
+    }
   });
 
   /* TOC scroll spy */

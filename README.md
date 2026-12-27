@@ -29,7 +29,7 @@ More: [tags index](previews/tags-desktop.png), [archive](previews/archive-deskto
 
 - **Home** — hero with circular avatar, bracket-framed site title, typewriter motto, social icon row, action buttons, site stats, and a hatch-fill background word; followed by stacked top-cover post cards with emphasized author bylines and a tag cloud.
 - **Posts, tags, and archive** — compact row layout with right-side thumbnails, pagination, a tag index grid, and a year-grouped archive.
-- **Article** — cover image, meta row, title, author byline, sticky table of contents with scroll spy (collapsible on narrow screens), prose typography, code blocks with copy buttons, scrollable tables, footnotes, lazy images, and previous/next links.
+- **Article** — cover image, meta row with date, tags, word count, and reading time; title and author byline; sticky table of contents with scroll spy (collapsible on narrow screens); prose typography; code blocks with copy buttons and automatic collapse beyond 50 lines; scrollable tables; footnotes; lazy images; and previous/next links.
 - **Friends** — driven by `data/friends.yml`; circular avatars, two-line description clamp, hover accent bar, and a fallback initial when an avatar is missing.
 - **Search** — local search backed by Hugo's `/index.json`; multi-term AND matching over title, tags, description, and body with `<mark>` highlighting. `/` focuses the input and `Esc` clears it.
 - **RSS** — home, section, and term feeds with configurable item count and summary/full-text mode.
@@ -70,6 +70,7 @@ baseURL = "https://example.com/"
 title = "My Blog"
 theme = "a1c-display"
 locale = "zh-CN"
+enableEmoji = true
 
 [taxonomies]
   tag = "tags"
@@ -89,6 +90,7 @@ locale = "zh-CN"
   handle = "your-handle"
   since = 2020
   license = "CC BY-NC 4.0"
+  licenseUrl = "https://creativecommons.org/licenses/by-nc/4.0/"
 
   [params.feed]
     limit = 10
@@ -142,6 +144,8 @@ locale = "zh-CN"
   weight = 60
 ```
 
+- `license` is shown in the footer; set `licenseUrl` to render it as a link.
+- `enableEmoji = true` enables Hugo emoji shortcodes in Markdown.
 - `menu.main[].identifier` is used as the right-aligned micro label in the desktop rail.
 - `[params.social]` accepts full URLs. `email` may be a bare address (rendered as `mailto:`) and `rss` may be `true` (site `/index.xml`) or a custom URL. Omit a key to hide that icon.
 - Place a `favicon.ico` in your site's `static/` directory; the theme uses it for both the browser icon and the brand mark in the rail and mobile top bar.

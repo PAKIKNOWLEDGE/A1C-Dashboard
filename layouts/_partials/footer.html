@@ -6,7 +6,14 @@
       <span class="footer-copy">© {{ site.Params.since | default 2020 }}–{{ now.Year }} {{ site.Params.author | default site.Title }}</span>
     </div>
     <div class="footer-meta micro">
-      {{- with site.Params.license }}<span>{{ . }}</span>{{- end }}
+      {{- with site.Params.license }}
+        {{- $license := . -}}
+        {{- with site.Params.licenseUrl -}}
+          <a class="footer-license" href="{{ . }}" target="_blank" rel="license noopener noreferrer">{{ $license }}</a>
+        {{- else -}}
+          <span>{{ $license }}</span>
+        {{- end -}}
+      {{- end }}
       <span>HUGO {{ hugo.Version }}</span>
     </div>
   </div>
