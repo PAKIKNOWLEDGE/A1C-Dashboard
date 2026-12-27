@@ -1,5 +1,7 @@
 # A1C-Dashboard
 
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+
 A dark-only, editorial-style Hugo theme for personal blogs. It pairs a smoked-black palette and a single yellow signal accent with technical micro-labels, fine rules, and a document-inspired layout.
 
 Posts support cover images, per-post author bylines, tags, local full-text search, RSS feeds, an archive, and a friends page.
@@ -249,4 +251,4 @@ previews/
 
 ## License
 
-[MIT](LICENSE)
+Licensed under the [MIT + No Capture License (MITNC-1.1)](LICENSE), a source-available license. Commercial use, modification, and redistribution are free for parties that are not excluded under the license; see the [MITNC-1.1 specification](https://github.com/the-shop/mitnc) for the full terms.
