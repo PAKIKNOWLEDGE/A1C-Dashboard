@@ -1,19 +1,19 @@
 # A1C-Dashboard
 
-Dark-only Hugo theme for 帕琪的小屋 — an industrial editorial layout inspired by the Endfield UI design language (`endfield-ui/docs/design`, kept locally as a git-ignored reference).
+A dark-only, editorial-style Hugo theme for personal blogs. It pairs a smoked-black palette and a single yellow signal accent with technical micro-labels, fine rules, and a document-inspired layout.
 
-Smoked-black surfaces, ink typography, one signal yellow, technical micro-labels, precise hairlines. No light theme, no Sass, no CDN or runtime third-party requests.
+Posts support cover images, per-post author bylines, tags, local full-text search, RSS feeds, an archive, and a friends page.
 
 ## Preview
 
-Screenshots in [`previews/`](previews/) are built from the real blog content (`hugofullbackuo/content` + `static` + `data/friends.yml`):
+Screenshots in [`previews/`](previews/) show the theme with sample content:
 
 | Home | Article |
 | --- | --- |
 | ![Home desktop](previews/home-desktop.png) | ![Post desktop](previews/post-desktop.png) |
 | ![Home mobile](previews/home-mobile.png) | ![Post mobile](previews/post-mobile.png) |
 
-Home post cards — stacked top-cover cards with an emphasized author byline:
+Home post cards:
 
 ![Home cards](previews/home-cards.png)
 
@@ -25,42 +25,46 @@ More: [tags index](previews/tags-desktop.png), [archive](previews/archive-deskto
 
 ## Features
 
-- **Home** — editorial hero (bracket title, circular avatar, **typewriter motto** with hard blinking block cursor, **social icon row** for GitHub / 微博 / Steam / 哔哩哔哩 / Email / RSS, actions, status stats, hatch-fill ghost word), then 10 stacked **top-cover post cards** (full-width 16:7 cover with viewfinder corners; `// NO.xx` + date; title; an **emphasized author byline** with avatar, `AUTHOR` label and the name in its original casing at readable size; two-line summary; 阅读全文 + tags) and a tag cloud. Author aliases are meaningful per-post content here, so they sit on their own byline row instead of a tiny meta chip.
-- **Posts / tags / archive** — `/posts/`, term, and archive pages keep the compact row layout with right-side thumbnails; paginated rows, tag index grid, year-grouped archive.
-- **Article** — lead + cover, meta row with date + tags, title followed by the emphasized author byline (avatar + original-case name), sticky table of contents with scroll spy (collapsible `<details>` on narrow screens), prose typography (square list markers, left-bar headings, blockquotes, code blocks with copy button, horizontally scrollable tables, footnotes, lazy images), previous/next navigation.
-- **Friends** — reads `data/friends.yml`; circular avatars, two-line description clamp, hover signal bar; gracefully falls back to the first character when no avatar.
-- **Search** — fully local (`/index.json` built by Hugo, vanilla JS, no Algolia). Multi-term AND matching over title/tags/description/body with `<mark>` highlighting; `/` focuses, `Esc` clears.
-- **RSS** — home/section/term feeds, 10 latest posts, summary by default (`params.feed.fullText = false`), XML-escaped and validated.
-- **Brand & icons** — the site mark next to the title (rail and mobile top bar) and the browser favicon both use your own site's `/favicon.ico`; no custom favicon SVG, no theme-name badge or `// A1C-DASHBOARD` footnote. Social icons are CSS masks stored in `static/icons/` (Simple Icons / Lucide).
-- **No repeated entries** — on the home page GitHub and RSS each appear exactly once, in the social icon row: the rail footer (RSS/GitHub/stats/©), hero RSS button, footer RSS link and duplicated rail stats were removed. Stats live only in the hero, copyright only in the footer. `/posts/` keeps the rail/top-bar menu entry plus the hero CTA and the archive button at the end of the card list (different scroll positions); the duplicated "全部文章" link next to the section title is gone. On inner pages the mobile top bar keeps a single RSS shortcut; it is hidden on home where the social row already carries RSS.
-- **404** — ghost `//404` hatch word and signal action.
-- **Mobile** — the left rail becomes a sticky top bar with a horizontally scrollable menu; home cards stay single-column with a 16:9 cover and tighter body padding.
-- **Accessibility** — skip link, focus-visible ring, semantic landmarks, `aria-current` on active nav, decorative layers hidden from AT / print / forced-colors, reduced-motion support.
+- **Home** — hero with circular avatar, bracket-framed site title, typewriter motto, social icon row, action buttons, site stats, and a hatch-fill background word; followed by stacked top-cover post cards with emphasized author bylines and a tag cloud.
+- **Posts, tags, and archive** — compact row layout with right-side thumbnails, pagination, a tag index grid, and a year-grouped archive.
+- **Article** — cover image, meta row, title, author byline, sticky table of contents with scroll spy (collapsible on narrow screens), prose typography, code blocks with copy buttons, scrollable tables, footnotes, lazy images, and previous/next links.
+- **Friends** — driven by `data/friends.yml`; circular avatars, two-line description clamp, hover accent bar, and a fallback initial when an avatar is missing.
+- **Search** — local search backed by Hugo's `/index.json`; multi-term AND matching over title, tags, description, and body with `<mark>` highlighting. `/` focuses the input and `Esc` clears it.
+- **RSS** — home, section, and term feeds with configurable item count and summary/full-text mode.
+- **Dark-only** — one deliberate palette for comfortable reading at night.
+- **Responsive** — the desktop rail becomes a sticky top bar with a horizontally scrollable menu on mobile.
+- **Accessibility** — skip link, focus-visible styles, semantic landmarks, `aria-current` on active navigation, reduced-motion support, and decorative layers hidden from assistive technology.
 
-## Design tokens
+The theme uses plain CSS and JavaScript with self-hosted fonts. It requires no Sass or Node build pipeline.
 
-Derived from `endfield-ui` dark theme:
+## Requirements
 
-| Token | Value | Use |
-| --- | --- | --- |
-| `--surface` | `#141414` | page background |
-| `--surface-raised` | `#1f1f1f` | hover rows, panels |
-| `--surface-sunken` | `#000000` | inputs, code blocks, image wells |
-| `--surface-muted` | `#282828` | active rail item, chips |
-| `--ink` / `--ink-secondary` / `--ink-tertiary` | `#fafafa` / `#b3b3b3` / `#8a8a8a` | text hierarchy |
-| `--line` / `--line-strong` | `#383838` / `#626262` | hairlines, strong separators |
-| `--action` | `#fffa00` | signal: primary action, active nav, progress |
-| `--on-action` | `#191919` | text on signal fill |
+- Hugo **0.146.0 or newer** (standard edition; validated on 0.173.1)
+- No extended Hugo build or Dart Sass
 
-Fonts are self-hosted in `static/fonts/`: Archivo (display, width 62–125%), Outfit (latin), Space Grotesk (technical labels / numbers). Chinese falls back to system black-body fonts; code uses the system monospace stack. No webfont service is called.
+## Installation
 
-## Usage
+Add the theme as a Git submodule:
 
-Requires Hugo 0.146+ (validated on 0.173.1; no extended build or Dart Sass needed).
+```bash
+git submodule add https://github.com/PAKIKNOWLEDGE/A1C-Dashboard themes/a1c-display
+```
+
+Then enable it in your site configuration:
+
+```toml
+theme = "a1c-display"
+```
+
+You can also copy the repository into `themes/` under another directory name; the `theme` value must match that directory name.
+
+## Configuration
+
+Example `hugo.toml`:
 
 ```toml
 baseURL = "https://example.com/"
-title = "站点标题"
+title = "My Blog"
 theme = "a1c-display"
 locale = "zh-CN"
 
@@ -74,23 +78,28 @@ locale = "zh-CN"
   page = ["HTML"]
 
 [params]
-  author = "帕琪77"
-  description = "站点描述"
-  motto = "一句话标语"
-  bio = "个人简介"
+  author = "Your Name"
+  description = "Site description"
+  motto = "A short motto"
+  bio = "A short introduction"
   avatar = "/img/avatar.png"
-  handle = "PAKIKNOWLEDGE"
+  handle = "your-handle"
   since = 2020
   license = "CC BY-NC 4.0"
+
   [params.feed]
     limit = 10
     fullText = false
+
+  [params.search]
+    enable = true
+
   [params.social]
-    github = "https://github.com/PAKIKNOWLEDGE"
-    weibo = "https://weibo.com/u/5513975973"
-    steam = "https://steamcommunity.com/profiles/76561198301796141"
-    bilibili = "https://space.bilibili.com/33234849"
-    email = "2772962906@qq.com"
+    github = "https://github.com/your-name"
+    weibo = "https://weibo.com/u/0000000000"
+    steam = "https://steamcommunity.com/profiles/00000000000000000"
+    bilibili = "https://space.bilibili.com/00000000"
+    email = "you@example.com"
     rss = true
 
 [[menu.main]]
@@ -98,63 +107,122 @@ locale = "zh-CN"
   identifier = "HOME"
   url = "/"
   weight = 10
+
 [[menu.main]]
   name = "文章"
   identifier = "POSTS"
   url = "/posts/"
   weight = 20
-# … 标签 / 归档 / 友链 / 搜索
+
+[[menu.main]]
+  name = "标签"
+  identifier = "TAGS"
+  url = "/tags/"
+  weight = 30
+
+[[menu.main]]
+  name = "归档"
+  identifier = "ARCHIVE"
+  url = "/archive/"
+  weight = 40
+
+[[menu.main]]
+  name = "友链"
+  identifier = "FRIENDS"
+  url = "/friends/"
+  weight = 50
+
+[[menu.main]]
+  name = "搜索"
+  identifier = "SEARCH"
+  url = "/search/"
+  weight = 60
 ```
 
-`[params.social]` accepts full URLs; `email` may be a bare address (rendered as `mailto:`) and `rss` may be `true` (site `/index.xml`) or a URL. Omit a key to hide that icon.
+- `menu.main[].identifier` is used as the right-aligned micro label in the desktop rail.
+- `[params.social]` accepts full URLs. `email` may be a bare address (rendered as `mailto:`) and `rss` may be `true` (site `/index.xml`) or a custom URL. Omit a key to hide that icon.
+- Place a `favicon.ico` in your site's `static/` directory; the theme uses it for both the browser icon and the brand mark in the rail and mobile top bar.
+- The theme's own `hugo.toml` provides defaults for taxonomies, outputs, syntax highlighting, feed settings, and search; your site config overrides them.
 
-Motion: the motto types one character per 95ms after a 260ms beat (hard cadence, no bounce), cursor stays solid while typing and blinks at 1.1s once done. Under `prefers-reduced-motion: reduce` the full text renders immediately and the cursor is hidden.
+## Content
 
-Content conventions:
+Posts live in `content/posts/`. Supported front matter:
 
-- Posts live in `content/posts/`; front matter uses `title`, `date`, `description`, `subtitle` (optional), `tags`, `author`, `featuredImage`. `author` is treated as real per-post content: shown in its original casing on its own byline row under the title on every home card and article (avatar + `AUTHOR` label + name); not uppercased and not shrunk into the meta micro line.
-- `content/archive/index.md` with `layout = "archive"`.
-- `content/friends.md` with `layout = "friends"`; friend entries in `data/friends.yml` (`nickname`, `url`, `avatar`, `description`).
-- `content/search/_index.md` with `layout = "search"`.
-- `index.json` search index is produced automatically by `layouts/home.json`.
-
-### Deploying safely
-
-Hugo 0.170+ writes `hugo server` output to disk by default and rewrites baseURL to `localhost:1313`. Preview with:
-
-```bash
-hugo server --renderToMemory
+```toml
+title = "Post title"
+date = 2026-01-01
+description = "Short summary"
+subtitle = "Optional subtitle"
+tags = ["tag-one", "tag-two"]
+author = "Author alias"
+featuredImage = "/img/cover.jpg"
 ```
 
-Publish with `hugo` (or your `deploy.sh`) so feeds and canonical URLs use the real baseURL. Before pushing, check the built feed contains no `localhost:1313` and no `livereload`.
+`author` is displayed in its original casing on a dedicated byline row under the post title on home cards and article pages.
 
-## Optional private mascot slot
+Additional pages:
 
-The theme ships one optional slot at the bottom of the desktop rail (hidden on mobile). It renders nothing unless the **site** config enables it and the assets exist in the site's `assets/` directory; this public theme repo contains no mascot art, names or palettes.
+- `content/archive/index.md` with `layout = "archive"`
+- `content/friends.md` with `layout = "friends"`; entries in `data/friends.yml` (`nickname`, `url`, `avatar`, `description`)
+- `content/search/_index.md` with `layout = "search"`
+
+## Search
+
+The home output produces `/index.json` from your site content. The search page loads it once and filters in the browser over title, tags, description, and body text. Multiple terms are combined with AND; matches are highlighted with `<mark>`.
+
+`[params.search] enable = true` (the default) is required.
+
+## RSS
+
+Feeds are generated for the home page, sections, and tag terms using `params.feed`:
+
+```toml
+[params.feed]
+  limit = 10
+  fullText = false
+```
+
+With `fullText = false`, feeds include post summaries; set it to `true` to include full article content. For the feeds to be generated, keep `RSS` in the relevant `outputs` lists shown above.
+
+## Optional mascot slot
+
+The desktop rail has an optional mascot slot at the bottom. It appears only when enabled in the site config and the referenced images exist in the site's `assets/` directory.
 
 ```toml
 [params.mascot]
   enable = true
   name = "My mascot"
   label = "MASCOT"
+
   [params.mascot.states]
-    daily = "mascot/foo-daily.png"
-    happy = "mascot/foo-happy.png"
-    shy = "mascot/foo-shy.png"
-    sleepy = "mascot/foo-sleepy.png"
+    daily = "mascot/daily.png"
+    happy = "mascot/happy.png"
+    shy = "mascot/shy.png"
+    sleepy = "mascot/sleepy.png"
 ```
 
-- Assets are resolved with `resources.Get`, so put the display frames in the site repo under `assets/mascot/`. If the `daily` asset is missing, the slot is skipped entirely.
-- Behaviour: hover/focus → `happy`; click → `shy`; 23:00–06:00 local time or 45s idle → `sleepy`; otherwise `daily`. While `daily`, after 7s and then every 14–22s it takes a 5.2s pixel-step pacing walk across the rail bottom (`steps(16, end)`, ±20px). When the home typewriter motto finishes, a `a1c:typed` event triggers a brief `happy` cheer. Under `prefers-reduced-motion: reduce` the initial `daily` frame stays static (no walk, no reactions).
-- Keep private specs, letter grids and full-resolution originals outside `assets/` (for example in a private `private/` folder that Hugo never publishes). Note that any frame rendered on a public site is necessarily emitted to the built `public/` output / Pages repo.
+- Images are resolved with `resources.Get`, so store the display frames under `assets/mascot/` (or another path under `assets/`). If the `daily` image is missing, the slot is not rendered.
+- Behaviour: hover or focus shows `happy`; click shows `shy`; local time 23:00–06:00 or 45 seconds of inactivity shows `sleepy`; otherwise `daily`. While idle in `daily`, the mascot occasionally takes a short pixel-step walk across the rail bottom. Finishing the home typewriter motto triggers a brief `happy` cheer. With `prefers-reduced-motion: reduce`, the initial `daily` frame stays static.
+- Keep source artwork, specs, and full-resolution originals outside `assets/` if you don't want them copied into the published site. Any image rendered by Hugo on a public site is emitted to the built `public/` output.
 
-## Not yet wired
+## Design tokens
 
-- Math (`$$…$$`) and Mermaid blocks render as plain text / code for now; the preview config enables Goldmark passthrough so a conditional KaTeX/Mermaid loader can be added later without touching content.
-- The English site is intentionally omitted (the blog has no English posts).
-- Taxonomy RSS only covers `term` feeds; `/tags/index.xml` is intentionally not generated.
+The palette is defined as CSS custom properties in `assets/css/main.css`:
 
-## Layout
+| Token | Value | Use |
+| --- | --- | --- |
+| `--surface` | `#141414` | page background |
+| `--surface-raised` | `#1f1f1f` | hover rows, panels |
+| `--surface-sunken` | `#000000` | inputs, code blocks, image wells |
+| `--surface-muted` | `#282828` | active rail item, chips |
+| `--ink` / `--ink-secondary` / `--ink-tertiary` | `#fafafa` / `#b3b3b3` / `#8a8a8a` | text hierarchy |
+| `--line` / `--line-strong` | `#383838` / `#626262` | hairlines, strong separators |
+| `--action` | `#fffa00` | signal: primary action, active nav, progress |
+| `--on-action` | `#191919` | text on signal fill |
+
+Fonts are self-hosted in `static/fonts/`: Archivo (display, width 62–125%), Outfit (Latin text), and Space Grotesk (technical labels and numbers). Chinese text falls back to system sans-serif fonts; code uses the system monospace stack.
+
+## Theme layout
 
 ```
 layouts/
@@ -168,6 +236,17 @@ assets/
   css/main.css  js/main.js
 static/
   fonts/archivo-wdth.woff2  fonts/outfit-wght.woff2  fonts/space-grotesk-wght.woff2
-  icons/  github, sinaweibo, steam, bilibili, mail, rss (CSS masks, Simple Icons / Lucide)
-previews/       screenshots built from real content
+  icons/  github, sinaweibo, steam, bilibili, mail, rss (CSS masks)
+previews/
+  screenshots
 ```
+
+## Notes
+
+- Goldmark's `unsafe` rendering is enabled by the theme so your HTML in Markdown is preserved. Math and Mermaid blocks render as plain text or code by default; the theme enables passthrough extensions so a renderer can be added later.
+- For local preview, use `hugo server --renderToMemory`. Hugo 0.170+ writes `hugo server` output to disk by default and rewrites the base URL to `localhost:1313`; keeping previews in memory avoids overwriting your production `public/` directory.
+- Build the published site with `hugo` (or your deploy script) so RSS feeds and canonical URLs use your real `baseURL`.
+
+## License
+
+[MIT](LICENSE)
